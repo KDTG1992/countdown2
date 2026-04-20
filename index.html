@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown till July 11, 2026</title>
+    <style>
+        :root {
+            --ivory: #FFFFF0;
+            --butter-yellow: #FFFD82;
+            --dark-olive: #3E4C33;
+            --soft-shadow: rgba(62, 76, 51, 0.15);
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: var(--ivory);
+            color: var(--dark-olive);
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            font-weight: bold;
+            font-size: clamp(1.5rem, 5vw, 2.5rem); /* Responsive font size */
+            margin-bottom: 40px;
+        }
+
+        #countdown {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .time-segment {
+            background-color: var(--butter-yellow);
+            padding: 25px 10px;
+            border-radius: 12px;
+            min-width: 100px;
+            box-shadow: 0 10px 20px var(--soft-shadow);
+            border: 1px solid rgba(62, 76, 51, 0.1);
+        }
+
+        .number {
+            display: block;
+            font-size: 3rem;
+            font-weight: bold;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Countdown till July 11, 2026</h1>
+    <div id="countdown">
+        <div class="time-segment"><span class="number" id="days">00</span><span class="label">Days</span></div>
+        <div class="time-segment"><span class="number" id="hours">00</span><span class="label">Hours</span></div>
+        <div class="time-segment"><span class="number" id="minutes">00</span><span class="label">Minutes</span></div>
+        <div class="time-segment"><span class="number" id="seconds">00</span><span class="label">Seconds</span></div>
+    </div>
+</div>
+
+<script>
+    // Using ISO format for maximum browser compatibility
+    const targetDate = new Date("2026-07-11T00:00:00").getTime();
+
+    function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+
+        // If the date has passed
+        if (distance < 0) {
+            document.getElementById("countdown").innerHTML = "<h2>The event has started!</h2>";
+            return;
+        }
+
+        // Math calculations
+        const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+        // Helper to add a leading zero (e.g., 05 instead of 5)
+        const format = (num) => num < 10 ? "0" + num : num;
+
+        // Update the HTML
+        document.getElementById("days").textContent = d;
+        document.getElementById("hours").textContent = format(h);
+        document.getElementById("minutes").textContent = format(m);
+        document.getElementById("seconds").textContent = format(s);
+    }
+
+    // Initialize immediately
+    updateCountdown();
+    
+    // Update every second
+    setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
